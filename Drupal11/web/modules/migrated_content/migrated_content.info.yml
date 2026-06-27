@@ -1,0 +1,5 @@
+name: 'Migrated content'
+type: module
+description: 'This is for migrated content module.'
+package: Custom
+core_version_requirement: ^10 || ^11

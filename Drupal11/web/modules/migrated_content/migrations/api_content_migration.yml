@@ -1,0 +1,56 @@
+id: api_content_migrate
+label: Api content migration process
+migration_tags:
+  - API
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - https://jsonplaceholder.typicode.com/posts
+  fields:
+    - name: id
+      label: Post id
+      selector: id
+    - name: title
+      label: Post title
+      selector: title
+    - name: body
+      label: Post body
+      selector: body
+    - name: userId
+      label: User id
+      selector: userId
+  ids:
+    id:
+      type: integer
+process:
+  type:
+    plugin: default_value
+    default_value: article
+  title: title
+  'body/value': body
+  'body/format':
+    plugin: default_value
+    default_value: basic_html
+  uid: userId
+destination:
+  plugin: 'entity:node'
+  default_bundle: article
+
+
+
+
+
+
+
+           
+
+
+
+
+
+
+
+
+

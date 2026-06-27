@@ -1,0 +1,32 @@
+id: content_migration
+label: Content Migration
+migration_tags:
+  - Drupal 7
+source:
+  plugin: embedded_data
+  data_rows:
+    - title: "This is first title"
+      description: "This is first description."
+    - title: "This is second title"
+      description: "This is second description."
+    - title: "This is third title"
+      description: "This is third description."
+  ids:
+    title:
+      type: string
+process:
+  type:
+    plugin: default_value
+    default_value: article
+  title: title
+  'body/value': description
+  'body/format':
+    plugin: default_value
+    default_value: basic_html
+destination:
+  plugin: 'entity:node'
+# The general rule of thumb is that any migrations referenced by migration
+# process plugins should be required here.
+#migration_dependencies:
+#  required:
+#    - example
