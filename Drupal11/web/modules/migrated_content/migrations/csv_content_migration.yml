@@ -1,0 +1,30 @@
+id: csv_content_migration
+label: CSV content migration
+migration_tags:
+  - CSV
+  - Content
+source:
+  plugin: csv
+  path: /workspaces/Drupal/Drupal11/web/sites/default/files/import/sample_content.csv
+  header_row_count: 1
+  ids:
+    id:
+      type: integer
+process:
+  type:
+    plugin: default_value
+    default_value: article
+  title: title
+  'body/value': body
+  'body/format':
+    plugin: default_value
+    default_value: basic_html
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+destination:
+  plugin: entity:node
+  default_bundle: article

@@ -1,0 +1,4 @@
+id,title,body,author
+1,First imported article,"This is the first article created from a CSV import.",1
+2,Second imported article,"This is the second article created from a CSV import.",1
+3,Third imported article,"This is the third article created from a CSV import.",1
